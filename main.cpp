@@ -100,19 +100,22 @@ BigInt RepeatedSquaring(long x, long n){
 }
 
 void CompareRandDigitRange (BigInt bruteForce, BigInt horner, BigInt repeatedSquaring){
-   srand(13);  
+   srand(time(0));
    int a = ((rand()%101)+100);//Random number 100-200
    int b = a + 20;
-   //cout << bruteForce.to_string().size() << endl;
-   //cout << horner.to_string().size() << endl;
-   //cout << repeatedSquaring.to_string().size() << endl;
    if((bruteForce.to_string().size() == horner.to_string().size()) && (horner.to_string().size() == repeatedSquaring.to_string().size())){
      long m = bruteForce.to_string().size();
-       cout << "success: Digits Length Match!" << endl;
+     cout << "success: Digits Length Match! m = " << m << endl;
+     if(m >= 1000){
        cout << "BruteForce chunk ->" << bruteForce.to_string().substr(a,b) << endl;
        cout << "Horner chunk     ->" << horner.to_string().substr(a,b) << endl;
        cout << "RepeatedSQ chunk ->" <<repeatedSquaring.to_string().substr(a,b) << endl;
-      
+     }
+     else{
+       cout << "Brute Force = " << bruteForce.to_string() << endl;
+       cout << "Horner      = " << horner.to_string() << endl;
+       cout << "RepeatedSQ  = " << repeatedSquaring.to_string() << endl; 
+     }
    }
    else
       cout << "Error: Digits do not match!";
@@ -133,26 +136,32 @@ int main () {
    cin >> n;
 
 
-   cout << "BruteForce OverFlow -> " << BruteForceOverflow(x,n) << endl;
-   
+   cout << "BruteForce OverFlow Example-> " << BruteForceOverflow(x,n) << endl;
+  
+   cout << "Calculating BruteForce Algorithm..." << endl; 
    auto start = high_resolution_clock::now();
    bruteForceNum = BruteForce(x,n);
    auto end = high_resolution_clock::now();
-   auto duration = duration_cast<microseconds>(end - start);
-   cout << "BruteForce: " << duration.count() << "ms" << endl;
-   
+   auto duration = duration_cast<milliseconds>(end - start);
+   cout << "BruteForce: " << duration.count() << " milliseconds" << endl;
+   cout << endl;
+
+   cout << "Calculating Horners Algorithm..." << endl;
    start = high_resolution_clock::now();
    hornerNum = Horners(x,n);
    end = high_resolution_clock::now();
-   duration = duration_cast<microseconds>(end - start);
-   cout << "Horners: " << duration.count() << "ms" << endl;
+   duration = duration_cast<milliseconds>(end - start);
+   cout << "Horners: " << duration.count() << " milliseconds" << endl;
+   cout << endl;
 
+   cout << "Calculating Repeated Squaring Algorithm..." << endl;
    start = high_resolution_clock::now();
    repeatedSquaringNum = RepeatedSquaring(x,n);
    end = high_resolution_clock::now();
-   duration = duration_cast<microseconds>(end - start);
-   cout << "Repeated Squaring: " << duration.count() << "ms" << endl;
-
+   duration = duration_cast<milliseconds>(end - start);
+   cout << "Repeated Squaring: " << duration.count() << " milliseconds" << endl;
+   cout << endl;
+   
    CompareRandDigitRange(bruteForceNum,hornerNum,repeatedSquaringNum);
    return 0;
 }
